@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنان | متجر الأحذية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="jordan-logo-bg" aria-hidden="true">
+    <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" class="jordan-logo-bg__svg">
+      <!-- سيلويت وضعية قفز — علامة جوردان باللون الأحمر -->
+      <path fill="currentColor" d="M50 8a12 12 0 1 1 0 24 12 12 0 0 1 0-24zm-2 34v8l-12 36 10 4 14-42 6 2-6 40-10 6-4 22 8 2 4-18 6-14 6 14 4 18 8-2-4-22-10-6-6-40 6-2 14 42 10-4-12-36v-8h-4z"/>
+    </svg>
+  </div>
+  <div class="shoe-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="rgba(196,30,58,0.25)"/>
+          <stop offset="1" stop-color="rgba(196,30,58,0.06)"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="rgba(0,0,0,0.4)"/>
+          <stop offset="1" stop-color="rgba(196,30,58,0.12)"/>
+        </linearGradient>
+      </defs>
+
+      <g opacity="0.85">
+        <path fill="url(#g1)" d="M170 505c190 90 420 88 690 12 48-14 91-30 140-52 20-9 40 10 33 30-18 52-78 84-142 102-86 24-190 26-316 10-150-18-284-14-404 12-56 12-100 6-120-24-14-22 2-48 26-56 30-10 58-8 93-34z"/>
+        <path fill="url(#g2)" d="M210 520c210 74 465 66 720-18 28-9 60 10 48 34-18 38-64 64-118 80-102 30-238 38-384 22-160-18-300-10-418 24-36 10-70-18-46-44 12-13 32-22 48-28 52-20 92-44 150-70z"/>
+      </g>
+
+      <g opacity="0.2">
+        <path fill="rgba(196,30,58,0.15)" d="M840 210c56 10 100 30 140 58 10 7 2 24-10 21-44-10-80-24-118-36-40-12-86-10-130 6-22 8-40-18-22-32 40-30 86-38 140-17z"/>
+        <path fill="rgba(255,255,255,0.06)" d="M150 240c46-16 92-10 140 14 12 6 6 24-7 23-52-4-96-2-140 10-18 5-26-18-11-28 6-4 12-7 18-9z"/>
+      </g>
+    </svg>
+  </div>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__logo">ب</span>
+        <span class="brand__name">بنان</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#products">المنتجات</a>
+        <a href="#about">عن بنان</a>
+        <a href="#contact">تواصل</a>
+        <a class="link-btn" id="openAdminBtn" href="#admin" role="button">لوحة التحكم</a>
+      </nav>
+
+      <button class="cart-btn" id="openCartBtn" type="button">
+        السلة <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1>أحذية بنان</h1>
+          <p>ستايل مريح وجودة ممتازة. اختار حذاءك وأضفه للسلة بسرعة.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#products">تسوق الآن</a>
+            <a class="btn btn--ghost" href="#about">اعرف أكثر</a>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <div class="hero__badge">خصم اليوم</div>
+          <div class="hero__img" aria-hidden="true"></div>
+          <div class="hero__mini">
+            <span>توصيل سريع</span>
+            <span>استبدال سهل</span>
+            <span>دفع آمن</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section__head">
+          <h2>المنتجات</h2>
+
+          <div class="filters">
+            <input id="searchInput" class="input" type="search" placeholder="ابحث عن حذاء..." />
+            <select id="sortSelect" class="select">
+              <option value="featured">ترتيب: مميز</option>
+              <option value="priceAsc">السعر: من الأقل</option>
+              <option value="priceDesc">السعر: من الأعلى</option>
+              <option value="nameAsc">الاسم: أ-ي</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="hint">صور المنتجات حقيقية — تقدر تغيّرها من لوحة التحكم.</p>
+        <div class="grid" id="productsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="about">
+      <div class="container">
+        <h2>عن بنان</h2>
+        <p class="lead">
+          بنان متجر متخصص في الأحذية العصرية والعملية. هدفنا نوصل لك أفضل خامات بسعر مناسب وتجربة شراء سهلة.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <h3>خامات ممتازة</h3>
+            <p>اختيار دقيق للخامات لراحة تدوم.</p>
+          </div>
+          <div class="feature">
+            <h3>مقاسات متنوعة</h3>
+            <p>مقاسات من 38 إلى 46 حسب المتاح.</p>
+          </div>
+          <div class="feature">
+            <h3>خدمة سريعة</h3>
+            <p>طلبك يوصل بسرعة ومعاه متابعة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2>تواصل</h2>
+        <form class="contact" id="contactForm">
+          <div class="field">
+            <label for="name">الاسم</label>
+            <input class="input" id="name" name="name" required />
+          </div>
+          <div class="field">
+            <label for="phone">رقم الموبايل</label>
+            <input class="input" id="phone" name="phone" inputmode="tel" required />
+          </div>
+          <div class="field">
+            <label for="message">رسالتك</label>
+            <textarea class="textarea" id="message" name="message" rows="4" required></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">إرسال</button>
+          <p class="hint" id="contactHint"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> بنان — جميع الحقوق محفوظة.</p>
+      <div class="footer__links">
+        <a href="#products">المنتجات</a>
+        <a href="#about">عن بنان</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="closeCartBackdrop"></div>
+    <div class="drawer__panel" role="dialog" aria-label="سلة المشتريات">
+      <div class="drawer__head">
+        <h3>سلة بنان</h3>
+        <button class="icon-btn" id="closeCartBtn" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="drawer__body" id="cartItems"></div>
+
+      <div class="drawer__foot">
+        <div class="total">
+          <span>الإجمالي</span>
+          <strong id="cartTotal">0</strong>
+          <span class="currency">ج.م</span>
+        </div>
+        <a class="btn btn--primary btn--full" id="checkoutBtn" href="checkout.html">إتمام الشراء</a>
+        <button class="btn btn--ghost btn--full" id="clearCartBtn" type="button">تفريغ السلة</button>
+        <p class="hint" id="checkoutHint"></p>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="adminDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="closeAdminBackdrop"></div>
+    <div class="drawer__panel" role="dialog" aria-label="لوحة التحكم">
+      <div class="drawer__head">
+        <h3>لوحة التحكم — المنتجات</h3>
+        <button class="icon-btn" id="closeAdminBtn" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="drawer__body">
+        <form class="admin" id="adminForm">
+          <div class="admin__row">
+            <div class="field">
+              <label for="adminPin">رمز الدخول</label>
+              <input class="input" id="adminPin" name="pin" type="password" placeholder="اكتب الرمز" required />
+            </div>
+            <div class="field">
+              <label for="adminWhatsapp">رقم واتساب</label>
+              <input class="input" id="adminWhatsapp" name="whatsapp" inputmode="tel" placeholder="مثال: 201001112223" required />
+            </div>
+          </div>
+
+          <div class="admin__row">
+            <div class="field">
+              <label for="adminName">اسم الموديل</label>
+              <input class="input" id="adminName" name="name" placeholder="مثال: كوتشي بنان Air" required />
+            </div>
+            <div class="field">
+              <label for="adminPrice">السعر (ج.م)</label>
+              <input class="input" id="adminPrice" name="price" type="number" min="1" step="1" placeholder="مثال: 950" required />
+            </div>
+          </div>
+
+          <div class="admin__row">
+            <div class="field">
+              <label for="adminCategory">التصنيف</label>
+              <input class="input" id="adminCategory" name="category" placeholder="مثال: سنيكرز" required />
+            </div>
+            <div class="field">
+              <label for="adminSize">المقاسات</label>
+              <input class="input" id="adminSize" name="size" placeholder="مثال: 38-46" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="adminImage">صورة المنتج (اختياري)</label>
+            <input class="input" id="adminImage" name="image" type="file" accept="image/*" />
+            <p class="hint">لو رفعت صورة: بتترفع على السيرفر داخل مجلد uploads.</p>
+          </div>
+
+          <div class="admin__actions">
+            <button class="btn btn--primary" type="submit">حفظ / إضافة المنتج</button>
+            <button class="btn" id="adminResetBtn" type="button">إرشاد</button>
+          </div>
+
+          <p class="hint" id="adminHint"></p>
+        </form>
+
+        <div class="admin-list">
+          <div class="admin-list__head">
+            <h4>المنتجات الحالية</h4>
+            <span class="tag" id="adminCount">0</span>
+          </div>
+          <div id="adminProducts"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal__backdrop" id="closeEditModalBackdrop"></div>
+    <div class="modal__panel" role="dialog" aria-label="تعديل المنتج">
+      <div class="modal__head">
+        <h3>تعديل المنتج</h3>
+        <button class="icon-btn" id="closeEditModalBtn" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="edit-product-summary" id="editProductSummary"></div>
+        <div class="modal__actions">
+          <button class="btn remove" type="button" id="editModalDeleteBtn">حذف المنتج</button>
+          <button class="btn" type="button" id="editModalCloseBtn">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
